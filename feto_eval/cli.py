@@ -55,16 +55,22 @@ def estimate_tokens(text: str) -> int:
     return max(1, (len(text) + 3) // 4) if text else 0
 
 
+def _norm_bilingual(txt: str) -> str:
+    txt = re.sub(r"[\u0610-\u061A\u064B-\u065F\u0670\u0640]", "", txt)
+    txt = re.sub(r"[أإآٱ]", "ا", txt).replace("ى", "ي").replace("ة", "ه")
+    return txt.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")).lower()
+
+
 def score_accuracy(response: str, expected_keywords: list[str]) -> float:
     if not expected_keywords:
         return 1.0
-    low = response.lower()
-    hits = sum(1 for kw in expected_keywords if kw.lower() in low)
+    low = _norm_bilingual(response)
+    hits = sum(1 for kw in expected_keywords if _norm_bilingual(kw) in low)
     return round(hits / len(expected_keywords), 3)
 
 
 def score_grounding(response: str, context: str) -> tuple[float, float]:
-    """Lightweight lexical grounding ratio against provided RAG context.
+    """Bilingual (AR/EN) lexical grounding ratio against provided RAG context.
 
     Returns (grounding_score, hallucination_risk) in [0.0, 1.0].
     """
@@ -74,9 +80,10 @@ def score_grounding(response: str, context: str) -> tuple[float, float]:
         "the", "and", "for", "with", "that", "this", "from", "are", "was",
         "were", "have", "has", "not", "but", "you", "your", "can", "will",
         "into", "about", "using", "based", "when", "then", "also", "more",
+        "context", "علي", "على", "الي", "الى", "من", "في", "عن", "مع", "هذا", "هذه", "ذلك",
     }
     def tokenize(txt: str) -> list[str]:
-        return [w for w in re.findall(r"[a-z0-9_]{3,}", txt.lower()) if w not in stop]
+        return [w for w in re.findall(r"[\u0600-\u06FFa-z0-9_]{2,}", _norm_bilingual(txt)) if w not in stop]
 
     ctx_tokens = set(tokenize(context))
     ans_tokens = tokenize(response)
@@ -320,14 +327,22 @@ th{{background:#f7f7f8;color:#52525b;font-size:11px;text-transform:uppercase;whi
 td.nw{{white-space:nowrap;}}
 code{{font-family:Consolas,monospace;font-size:11.5px;}}
 </style></head><body><div class="wrap">
-<div class="card"><h1>FETO-Eval — LLM &amp; RAG Benchmark Report</h1>
-<p>Fast · Engineered · Turnkey · Orchestrated — Side-by-side latency, accuracy, grounding &amp; hallucination risk.</p></div>
-<div class="card"><h2>Provider Summary</h2><table><thead><tr>
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+<div><h1 id="rTitle">FETO-Eval — LLM &amp; RAG Benchmark Report</h1>
+<p id="rSub">Fast · Engineered · Turnkey · Orchestrated — Side-by-side latency, accuracy, grounding &amp; hallucination risk.</p></div>
+<button id="langBtn" type="button" style="cursor:pointer;border:1px solid #e4e4e7;background:#fff;padding:7px 14px;border-radius:8px;font-weight:600;">عربي</button>
+</div>
+<div class="card"><h2 id="sHdr">Provider Summary</h2><table><thead><tr>
 <th>Provider</th><th>Model</th><th>Pass</th><th>Avg Latency</th><th>tok/s</th>
 <th>Accuracy</th><th>Grounding</th><th>Halluc. Risk</th><th>Cost</th></tr></thead><tbody>{rows}</tbody></table></div>
-<div class="card"><h2>Per-Case Results</h2><table><thead><tr>
+<div class="card"><h2 id="dHdr">Per-Case Results</h2><table><thead><tr>
 <th>Case</th><th>Provider</th><th>Latency</th><th>Accuracy</th><th>Grounding</th><th>Output / Error</th>
 </tr></thead><tbody>{detail_rows}</tbody></table></div>
+<script>
+const L={{en:{{dir:'ltr',b:'عربي',t:'FETO-Eval — LLM & RAG Benchmark Report',s:'Fast · Engineered · Turnkey · Orchestrated — Side-by-side latency, accuracy, grounding & hallucination risk.',sh:'Provider Summary',dh:'Per-Case Results'}},
+ar:{{dir:'rtl',b:'EN',t:'FETO-Eval — تقرير مقارنة نماذج AI و RAG',s:'مقارنة عملية للسرعة والدقة والـ Grounding واحتمالية الهلوسة (عربي / إنجليزي).',sh:'ملخص المزوّدين',dh:'نتائج كل اختبار'}}}};
+let cur='en';document.getElementById('langBtn').onclick=()=>{{cur=cur==='en'?'ar':'en';const x=L[cur];document.documentElement.dir=x.dir;document.getElementById('langBtn').textContent=x.b;document.getElementById('rTitle').textContent=x.t;document.getElementById('rSub').textContent=x.s;document.getElementById('sHdr').textContent=x.sh;document.getElementById('dHdr').textContent=x.dh;}};
+</script>
 </div></body></html>"""
 
 

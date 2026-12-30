@@ -1,0 +1,23 @@
+[
+  {
+    "id": "rag-ar-01",
+    "language": "ar",
+    "context": "يحق لكل موظف بدوام كامل الحصول على 21 يوم إجازة سنوية مدفوعة الأجر ويمكن العمل عن بُعد يومين أسبوعياً بموافقة المدير المباشر.",
+    "question": "كم يوم اجازة سنوية مدفوعة؟",
+    "expected_keywords": ["21", "إجازة", "سنوية"]
+  },
+  {
+    "id": "rag-ar-02",
+    "language": "ar",
+    "context": "تُعزل بيانات كل شركة داخل قاعدة بيانات PostgreSQL باستخدام Row Level Security وتُشفّر مفاتيح Odoo عبر Fernet.",
+    "question": "كيف يتم عزل بيانات الشركات وحماية مفاتيح أودو؟",
+    "expected_keywords": ["Row Level Security", "Fernet", "Odoo"]
+  },
+  {
+    "id": "rag-en-01",
+    "language": "en",
+    "context": "Supabase Row Level Security enforces tenant isolation inside PostgreSQL using SECURITY DEFINER RPC functions.",
+    "question": "How does multi-tenant isolation work?",
+    "expected_keywords": ["Row Level Security", "PostgreSQL", "SECURITY DEFINER"]
+  }
+]
