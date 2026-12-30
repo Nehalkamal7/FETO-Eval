@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>FETO-Eval Benchmark Report</title>
+<style>
+body{font-family:-apple-system,Segoe UI,Inter,sans-serif;background:#f7f7f8;color:#111113;margin:0;padding:32px;}
+.wrap{max-width:1080px;margin:0 auto;}
+.card{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:20px;margin-bottom:18px;}
+h1{font-size:22px;margin:0 0 6px;} p{color:#52525b;margin:0;font-size:13px;}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:12px;}
+th,td{padding:9px 10px;border-bottom:1px solid #e4e4e7;text-align:left;vertical-align:top;}
+th{background:#f7f7f8;color:#52525b;font-size:11px;text-transform:uppercase;white-space:nowrap;}
+td.nw{white-space:nowrap;}
+code{font-family:Consolas,monospace;font-size:11.5px;}
+</style></head><body><div class="wrap">
+<div class="card"><h1>FETO-Eval — LLM &amp; RAG Benchmark Report</h1>
+<p>Fast · Engineered · Turnkey · Orchestrated — Side-by-side latency, accuracy, grounding &amp; hallucination risk.</p></div>
+<div class="card"><h2>Provider Summary</h2><table><thead><tr>
+<th>Provider</th><th>Model</th><th>Pass</th><th>Avg Latency</th><th>tok/s</th>
+<th>Accuracy</th><th>Grounding</th><th>Halluc. Risk</th><th>Cost</th></tr></thead><tbody><tr><td>gemini</td><td><code>gemini-2.5-flash</code></td><td>3/3</td><td>437.5 ms</td><td>127.3</td><td>100.0%</td><td>95.9%</td><td>4.1%</td><td>$0.0000</td></tr><tr><td>groq</td><td><code>llama-3.1-8b-instant</code></td><td>3/3</td><td>212.5 ms</td><td>265.4</td><td>100.0%</td><td>95.9%</td><td>4.1%</td><td>$0.0000</td></tr><tr><td>ollama</td><td><code>qwen2.5-coder:1.5b</code></td><td>3/3</td><td>667.5 ms</td><td>23.6</td><td>61.1%</td><td>45.7%</td><td>54.3%</td><td>$0.0000</td></tr></tbody></table></div>
+<div class="card"><h2>Per-Case Results</h2><table><thead><tr>
+<th>Case</th><th>Provider</th><th>Latency</th><th>Accuracy</th><th>Grounding</th><th>Output / Error</th>
+</tr></thead><tbody><tr><td class='nw'>rag-rls-01</td><td class='nw'>gemini</td><td class='nw'>410.0 ms</td><td class='nw'>100.0%</td><td class='nw'>96.4%</td><td>Based on the context: Row Level Security PostgreSQL SECURITY DEFINER. Supabase Row Level Security enforces tenant isolation inside PostgreSQL.…</td></tr><tr><td class='nw'>rag-chunk-02</td><td class='nw'>gemini</td><td class='nw'>437.5 ms</td><td class='nw'>100.0%</td><td class='nw'>95.7%</td><td>Based on the context: semantic boundaries overlap. Recursive paragraph chunking preserves semantic boundaries better than fixed character…</td></tr><tr><td class='nw'>rag-odoo-03</td><td class='nw'>gemini</td><td class='nw'>465.0 ms</td><td class='nw'>100.0%</td><td class='nw'>95.5%</td><td>Based on the context: Fernet FastAPI JWT RLS. Odoo connector credentials are encrypted server-side with Fernet in FastAPI before storage, and…</td></tr><tr><td class='nw'>rag-rls-01</td><td class='nw'>groq</td><td class='nw'>185.0 ms</td><td class='nw'>100.0%</td><td class='nw'>96.4%</td><td>Based on the context: Row Level Security PostgreSQL SECURITY DEFINER. Supabase Row Level Security enforces tenant isolation inside PostgreSQL.…</td></tr><tr><td class='nw'>rag-chunk-02</td><td class='nw'>groq</td><td class='nw'>212.5 ms</td><td class='nw'>100.0%</td><td class='nw'>95.7%</td><td>Based on the context: semantic boundaries overlap. Recursive paragraph chunking preserves semantic boundaries better than fixed character…</td></tr><tr><td class='nw'>rag-odoo-03</td><td class='nw'>groq</td><td class='nw'>240.0 ms</td><td class='nw'>100.0%</td><td class='nw'>95.5%</td><td>Based on the context: Fernet FastAPI JWT RLS. Odoo connector credentials are encrypted server-side with Fernet in FastAPI before storage, and…</td></tr><tr><td class='nw'>rag-rls-01</td><td class='nw'>ollama</td><td class='nw'>640.0 ms</td><td class='nw'>66.7%</td><td class='nw'>57.1%</td><td>Based on the context, Row Level Security PostgreSQL applies directly.</td></tr><tr><td class='nw'>rag-chunk-02</td><td class='nw'>ollama</td><td class='nw'>667.5 ms</td><td class='nw'>66.7%</td><td class='nw'>40.0%</td><td>Based on the context, semantic boundaries applies directly.</td></tr><tr><td class='nw'>rag-odoo-03</td><td class='nw'>ollama</td><td class='nw'>695.0 ms</td><td class='nw'>50.0%</td><td class='nw'>40.0%</td><td>Based on the context, Fernet FastAPI applies directly.</td></tr></tbody></table></div>
+</div></body></html>

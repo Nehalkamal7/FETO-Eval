@@ -1,0 +1,20 @@
+[
+  {
+    "id": "rag-rls-01",
+    "context": "Supabase Row Level Security enforces tenant isolation inside PostgreSQL. SECURITY DEFINER triggers prevent role escalation even if a client sends a modified JWT payload.",
+    "question": "How does the platform prevent cross-tenant access and role escalation?",
+    "expected_keywords": ["Row Level Security", "PostgreSQL", "SECURITY DEFINER"]
+  },
+  {
+    "id": "rag-chunk-02",
+    "context": "Recursive paragraph chunking preserves semantic boundaries better than fixed character slicing. Adding 15% to 20% overlap protects entity references crossing chunk borders.",
+    "question": "Why should teams pair structural chunking with overlap?",
+    "expected_keywords": ["semantic", "boundaries", "overlap"]
+  },
+  {
+    "id": "rag-odoo-03",
+    "context": "Odoo connector credentials are encrypted server-side with Fernet in FastAPI before storage, and the caller JWT is forwarded so Postgres RLS stays active.",
+    "question": "How are Odoo credentials secured during ingestion?",
+    "expected_keywords": ["Fernet", "FastAPI", "JWT", "RLS"]
+  }
+]
